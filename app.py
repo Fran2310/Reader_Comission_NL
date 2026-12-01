@@ -1,6 +1,6 @@
 """
 Aplicacion Web Streamlit para Unificacion y Procesamiento de Comisiones NLG (National Life Group).
-Permite cargar 1 o 2 archivos Excel (.xlsx), unifica los registros, clasifica comisiones
+Permite cargar entre 1 y 4 archivos Excel (.xlsx), unifica los registros, clasifica comisiones
 entre el Agente Principal y su Equipo, calcula estados (Activa / Chargeback) y genera:
 1. El archivo PDF unificado con diseño y columnas identicas al PDF de referencia.
 2. El bloque de texto preconstruido listo para copiar en un solo clic.
@@ -94,7 +94,7 @@ st.markdown("""
 # Encabezado
 st.markdown('<div class="main-header">💼 Lector y Procesador de Comisiones NL</div>', unsafe_allow_html=True)
 st.markdown(
-    '<div class="sub-header">Unifica 1 o 2 archivos Excel de comisiones, clasifica por agente principal y equipo, y genera el PDF oficial junto con el texto preconstruido listo para copiar.</div>',
+    '<div class="sub-header">Unifica de 1 a 4 archivos Excel de comisiones, clasifica por agente principal y equipo, y genera el PDF oficial junto con el texto preconstruido listo para copiar.</div>',
     unsafe_allow_html=True
 )
 
@@ -113,18 +113,20 @@ if 'preview_image' not in st.session_state:
 # Seccion de carga de archivos
 col_upload, col_info = st.columns([2, 1])
 
+MAX_FILES = 4
+
 with col_upload:
     uploaded_files = st.file_uploader(
-        "Carga 1 o 2 archivos de comisiones (.xlsx):",
+        f"Carga de 1 a {MAX_FILES} archivos de comisiones (.xlsx):",
         type=['xlsx'],
         accept_multiple_files=True,
-        help="Arrastra o selecciona uno o dos archivos de comisiones en formato Excel (.xlsx)"
+        help=f"Arrastra o selecciona entre 1 y {MAX_FILES} archivos de comisiones en formato Excel (.xlsx)"
     )
 
 with col_info:
     st.info(
         "📌 **Instrucciones Rápidas:**\n"
-        "- Carga **1 o 2 archivos `.xlsx`** simultáneamente.\n"
+        f"- Carga **entre 1 y {MAX_FILES} archivos `.xlsx`** simultáneamente.\n"
         "- El sistema detectará automáticamente el **Agente Principal** (`Exported By:`).\n"
         "- Haz clic en **'Procesar Comisiones'** para obtener el PDF y el texto formateado listo para copiar."
     )
@@ -132,11 +134,11 @@ with col_info:
 # Validacion del numero de archivos
 files_valid = False
 if uploaded_files:
-    if len(uploaded_files) > 2:
-        st.warning(f"⚠️ Se cargaron {len(uploaded_files)} archivos. Solo se procesarán los primeros 2 archivos seleccionados.")
-        active_files = uploaded_files[:2]
+    if len(uploaded_files) > MAX_FILES:
+        st.warning(f"⚠️ Se cargaron {len(uploaded_files)} archivos. Solo se procesarán los primeros {MAX_FILES} archivos seleccionados.")
+        active_files = uploaded_files[:MAX_FILES]
         files_valid = True
-    elif len(uploaded_files) in [1, 2]:
+    else:
         st.success(f"✅ {len(uploaded_files)} archivo(s) listo(s) para procesar.")
         active_files = uploaded_files
         files_valid = True

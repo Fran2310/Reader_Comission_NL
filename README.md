@@ -69,9 +69,9 @@ Reader_Comission_NL/
 - **Separación de mayúsculas pegadas (CamelCase / PascalCase):** Si el nombre en el Excel viene sin espacios entre palabras (ej. `AlexanderArellano`, `JuanLopez Bravo` o `Arellano,Alexander`), el sistema inserta automáticamente los espacios correspondientes resultando en `Alexander Arellano`, `Juan Lopez Bravo` o `Arellano, Alexander`.
 - **Normalización tokenizada:** Permite comparar sin fallos nombres escritos en formato `Apellidos, Nombres` con registros escritos en formato `NOMBRES APELLIDOS` o con variaciones de tildes y mayúsculas/minúsculas.
 
-### 2. Unificación de Archivos (1 o 2 archivos `.xlsx`)
+### 2. Unificación de Archivos (hasta 4 archivos `.xlsx`)
 - Si se carga 1 archivo, procesa y genera las salidas para dicho reporte.
-- Si se cargan 2 archivos, combina automáticamente sus registros en una tabla unificada preservando las 10 columnas oficiales:
+- Si se cargan entre 2 y 4 archivos, combina automáticamente sus registros en una tabla unificada preservando las 10 columnas oficiales:
   1. `Agent #`
   2. `Agent Name`
   3. `Policy #`
@@ -150,4 +150,4 @@ Las pruebas validan:
 - Limpieza contable de monedas y valores negativos.
 - Agrupación por cliente y asignación de estados (`Activa` / `Chargeback`).
 - Generación de PDF con dimensiones y nombres de archivo correctos.
-- Unificación de dos archivos simultáneos.
+- Unificación de múltiples archivos simultáneos (hasta 4 archivos).

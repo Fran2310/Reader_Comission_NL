@@ -209,7 +209,7 @@ def extract_excel_data(file_source):
 
 def unify_dataframes(data_list):
     """
-    Combina uno o dos DataFrames en uno solo, unificando los metadatos.
+    Combina de 1 a 4 (o mas) DataFrames en uno solo, unificando los metadatos.
     data_list: lista de tuplas (df, exported_by, exported_on)
     Retorna: (unified_df, final_exported_by, final_exported_on)
     """

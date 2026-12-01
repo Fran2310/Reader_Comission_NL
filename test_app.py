@@ -96,7 +96,7 @@ class TestCommissionsProcessing(unittest.TestCase):
         fname = pdf_generator.clean_filename(exported_by)
         self.assertEqual(fname, "NLG_Gutierrez, Manuel Hernandez_PayableGrossComission.pdf")
 
-    def test_two_files_unification(self):
+    def test_multiple_files_unification(self):
         if not (os.path.exists(self.sample_file1) and os.path.exists(self.sample_file2)):
             self.skipTest("Sample files not found.")
 
@@ -105,6 +105,11 @@ class TestCommissionsProcessing(unittest.TestCase):
         unified_df, final_by, final_on = processor.unify_dataframes([d1, d2])
         self.assertEqual(len(unified_df), 20 + 40)
         self.assertEqual(len(unified_df.columns), 10)
+
+        # Unificacion de 4 archivos simultaneos
+        unified_4_df, _, _ = processor.unify_dataframes([d1, d2, d1, d2])
+        self.assertEqual(len(unified_4_df), (20 + 40) * 2)
+        self.assertEqual(len(unified_4_df.columns), 10)
 
 if __name__ == '__main__':
     unittest.main()
